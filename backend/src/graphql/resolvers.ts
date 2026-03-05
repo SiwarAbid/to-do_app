@@ -52,12 +52,13 @@ const resolvers = {
       return true;
     },
 
-    toggleTodo: async (_: any, { id }: { id: string }) => {
-      const todo = await Todo.findByPk(id);
-      if (!todo) {
-        throw new Error('Todo not found');
-      }
-      return await todo.update({ completed: !todo.completed });
+
+    // DELETE TODO COMPLETED
+    deleteCompletedTodos: async () => {
+      const deletedCount = await Todo.destroy({
+        where: { completed: true },
+      });
+      return deletedCount > 0;
     },
   },
 };

@@ -32,7 +32,7 @@ const typeDefs = gql`
     createTodo(input: TodoInput!): Todo!
     updateTodo(id: ID!, input: TodoUpdateInput!): Todo
     deleteTodo(id: ID!): Boolean!
-    toggleTodo(id: ID!): Todo
+    deleteCompletedTodos: Boolean!
   }
 `;
 
